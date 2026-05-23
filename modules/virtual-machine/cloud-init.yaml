@@ -1,0 +1,41 @@
+#cloud-config
+# cloud-init configuration — installs and configures Nginx on Ubuntu 20.04 (Focal)
+
+package_update: true
+package_upgrade: false
+
+packages:
+  - nginx
+  - curl
+
+runcmd:
+  - systemctl enable nginx
+  - systemctl start nginx
+  - |
+    cat > /var/www/html/index.html << 'EOF'
+    <!DOCTYPE html>
+    <html lang="en">
+    <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+      <title>Azure VM Lab</title>
+      <style>
+        body { font-family: Arial, sans-serif; max-width: 700px; margin: 60px auto; padding: 0 20px; }
+        h1   { color: #0078d4; }
+        .badge { background: #0078d4; color: #fff; padding: 4px 10px; border-radius: 4px; font-size: 0.85em; }
+      </style>
+    </head>
+    <body>
+      <h1>Azure VM Lab</h1>
+      <p><span class="badge">Nginx</span> running successfully on Ubuntu 20.04 LTS (Focal Fossa)</p>
+      <ul>
+        <li><strong>Region:</strong> West Europe</li>
+        <li><strong>Zone:</strong> 3</li>
+        <li><strong>VM Size:</strong> Standard_D2s_v3</li>
+        <li><strong>Owner:</strong> andresortiz</li>
+      </ul>
+    </body>
+    </html>
+    EOF
+
+final_message: "cloud-init completed. Nginx is up and serving on port 80."

@@ -1,0 +1,30 @@
+# Terraform state and plans
+*.tfstate
+*.tfstate.*
+tfplan
+tfplan-destroy
+.terraform/
+.terraform.lock.hcl
+
+# Sensitive variable overrides — never commit passwords or secrets
+secret.auto.tfvars
+*.sensitive.tfvars
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+
+# Crash logs
+crash.log
+crash.*.log
+
+# Override files (local development)
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
